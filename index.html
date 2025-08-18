@@ -2,171 +2,218 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Xbox Game Store</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     body {
-      background-color: #0d0d0d;
-      color: #39ff14; /* verde neón */
-      font-family: 'Arial', sans-serif;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       margin: 0;
       padding: 0;
+      background: #0a0a0a;
+      color: #e0e0e0;
     }
-
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 30px;
-      background: #1a1a1a;
-      border-bottom: 2px solid #39ff14;
-    }
-
-    header img {
-      height: 50px;
-    }
-
-    header h1 {
-      font-size: 28px;
-      color: #39ff14;
-      text-shadow: 0 0 8px #39ff14;
-    }
-
-    .social {
-      display: flex;
-      gap: 15px;
-    }
-    .social a {
-      color: #39ff14;
-      font-size: 22px;
-      transition: 0.3s;
-    }
-    .social a:hover {
-      color: #fff;
-    }
-
-    .search-bar {
-      margin: 20px auto;
+      background: #111;
+      padding: 1rem;
       text-align: center;
+      color: #0ff;
+      text-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
+    }
+    header img {
+      width: 70px;
+      vertical-align: middle;
+    }
+    header h1 {
+      display: inline-block;
+      margin: 0;
+      font-size: 2.5rem;
+      vertical-align: middle;
+      color: #0ff;
+      text-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 40px #0ff;
+    }
+    .support {
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      color: #0f0;
+      text-shadow: 0 0 5px #0f0, 0 0 10px #0f0;
+    }
+    .support img {
+      width: 20px;
+      vertical-align: middle;
+      margin-right: 5px;
+    }
+    .search-bar {
+      margin: 1rem auto;
+      max-width: 600px;
+      display: flex;
     }
     .search-bar input {
-      padding: 10px;
-      width: 300px;
+      flex: 1;
+      padding: 0.7rem;
+      border: 1px solid #0ff;
+      border-radius: 8px 0 0 8px;
+      font-size: 1rem;
+      background: #111;
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff;
+    }
+    .search-bar button {
+      background: #0ff;
       border: none;
-      border-radius: 5px;
-      font-size: 16px;
+      color: #000;
+      padding: 0 1rem;
+      border-radius: 0 8px 8px 0;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
     }
-
-    .games-container {
+    .search-bar button:hover {
+      background: #00f;
+      color: #fff;
+      text-shadow: 0 0 10px #0ff;
+    }
+    .games {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 20px;
-      padding: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      padding: 1rem;
+      max-width: 1200px;
+      margin: auto;
     }
-
     .game-card {
-      background: #1a1a1a;
-      border: 2px solid #39ff14;
-      border-radius: 10px;
-      padding: 15px;
-      text-align: center;
-      box-shadow: 0 0 15px #39ff14;
-      transition: transform 0.2s;
+      background: #111;
+      border: 1px solid #0ff;
+      border-radius: 12px;
+      box-shadow: 0 0 10px #0ff, 0 0 20px #0ff inset;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
     .game-card:hover {
       transform: scale(1.05);
+      box-shadow: 0 0 15px #0ff, 0 0 30px #0ff inset;
     }
     .game-card img {
-      max-width: 100%;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 8px;
+      width: 100%;
+      height: 200px; /* 🔹 Altura fija */
+      object-fit: cover; /* 🔹 Para que no se deforme */
+      display: block;
     }
-    .game-card h3 {
-      margin: 10px 0;
-      font-size: 20px;
-      color: #39ff14;
+    .info {
+      padding: 1rem;
     }
-    .game-card p {
-      font-size: 14px;
+    .info h3 {
+      margin: 0 0 0.5rem;
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff, 0 0 10px #0ff;
+    }
+    .info p {
+      font-size: 0.9rem;
       color: #ccc;
     }
-
-    footer {
-      background: #1a1a1a;
-      color: #39ff14;
+    .buy-btn {
+      display: block;
       text-align: center;
-      padding: 15px;
-      margin-top: 20px;
-      border-top: 2px solid #39ff14;
-    }
-    .whatsapp {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
       background: #25d366;
-      color: #fff;
-      border-radius: 50%;
-      padding: 15px;
-      font-size: 28px;
-      box-shadow: 0 0 10px #25d366;
+      color: black;
+      padding: 0.7rem;
+      margin: 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 0 10px #25d366, 0 0 20px #25d366;
+      transition: 0.3s;
+    }
+    .buy-btn:hover {
+      background: #128c7e;
+      color: white;
+      box-shadow: 0 0 15px #25d366, 0 0 30px #25d366;
+    }
+    footer {
+      background: #111;
+      color: #0ff;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      text-shadow: 0 0 5px #0ff, 0 0 15px #0ff;
+    }
+    .social-icons {
+      margin: 1rem 0;
+    }
+    .social-icons a {
+      margin: 0 10px;
+      display: inline-block;
+    }
+    .social-icons img {
+      width: 30px;
+      height: 30px;
+      filter: drop-shadow(0 0 5px #0ff);
+      transition: transform 0.2s;
+    }
+    .social-icons img:hover {
+      transform: scale(1.2);
     }
   </style>
 </head>
 <body>
-
   <header>
     <img src="imagenes/logo.jpeg" alt="Logo Xbox Game Store">
     <h1>Xbox Game Store</h1>
-    <div class="social">
-      <a href="https://www.facebook.com/share/1EfNacHxdH/" target="_blank"><i class="fab fa-facebook"></i></a>
-      <a href="https://www.instagram.com/xbo_xgamestore?igsh=cjlpcmR1NHFydmp2" target="_blank"><i class="fab fa-instagram"></i></a>
-      <a href="https://www.tiktok.com/@xboxgame.store?_t=ZS-8yzL6eWx2er&_r=1" target="_blank"><i class="fab fa-tiktok"></i></a>
+    <div class="support">
+      <img src="imagenes/whatsapp.png" alt="WhatsApp">
+      Soporte técnico: <a href="https://wa.me/573057780012" style="color: #0f0; font-weight: bold; text-shadow: 0 0 5px #0f0;">3057780012</a>
     </div>
   </header>
 
   <div class="search-bar">
-    <input type="text" id="search" placeholder="Buscar juegos...">
+    <input type="text" id="searchInput" placeholder="Buscar juegos...">
+    <button onclick="searchGames()">Buscar</button>
   </div>
 
-  <div class="games-container" id="gamesContainer">
-    <!-- Aquí se mostrarán los juegos -->
-  </div>
+  <section class="games" id="gamesList">
+    <!-- Aquí se cargarán los juegos -->
+  </section>
 
   <footer>
-    <p>Soporte Técnico: <i class="fab fa-whatsapp"></i> +57 3057780012</p>
+    <p>Síguenos en nuestras redes sociales</p>
+    <div class="social-icons">
+      <a href="https://www.facebook.com/share/1EfNacHxdH/" target="_blank"><img src="imagenes/facebook.png" alt="Facebook"></a>
+      <a href="https://www.instagram.com/xbo_xgamestore?igsh=cjlpcmR1NHFydmp2" target="_blank"><img src="imagenes/instagram.png" alt="Instagram"></a>
+      <a href="https://www.tiktok.com/@xboxgame.store?_t=ZS-8yzL6eWx2er&_r=1" target="_blank"><img src="imagenes/tiktok.png" alt="TikTok"></a>
+    </div>
+    <p>&copy; 2025 Xbox Game Store - Todos los derechos reservados</p>
   </footer>
 
-  <a href="https://wa.me/573057780012" class="whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
-
   <script>
-    // Cargar juegos desde localStorage
-    const gamesContainer = document.getElementById('gamesContainer');
-    const games = JSON.parse(localStorage.getItem('games')) || [];
+    let games = JSON.parse(localStorage.getItem('gamestore_games')) || [];
 
-    function renderGames(filter = "") {
-      gamesContainer.innerHTML = "";
-      games
-        .filter(game => game.name.toLowerCase().includes(filter.toLowerCase()))
-        .forEach(game => {
-          const card = document.createElement('div');
-          card.classList.add('game-card');
-          card.innerHTML = `
-            <img src="${game.image}" alt="${game.name}">
-            <h3>${game.name}</h3>
+    function renderGames(filter = '') {
+      const gamesList = document.getElementById('gamesList');
+      gamesList.innerHTML = '';
+
+      const filteredGames = games.filter(game =>
+        game.title.toLowerCase().includes(filter.toLowerCase())
+      );
+
+      filteredGames.forEach(game => {
+        const gameCard = document.createElement('div');
+        gameCard.className = 'game-card';
+        gameCard.innerHTML = `
+          <img src="${game.image}" alt="${game.title}">
+          <div class="info">
+            <h3>${game.title}</h3>
             <p>${game.description}</p>
-          `;
-          gamesContainer.appendChild(card);
-        });
+          </div>
+          <a href="https://wa.me/573057780012?text=Hola,%20quiero%20comprar%20${encodeURIComponent(game.title)}" target="_blank" class="buy-btn">Comprar por WhatsApp</a>
+        `;
+        gamesList.appendChild(gameCard);
+      });
+    }
+
+    function searchGames() {
+      const searchInput = document.getElementById('searchInput').value;
+      renderGames(searchInput);
     }
 
     renderGames();
-
-    // Buscar juegos
-    document.getElementById('search').addEventListener('input', (e) => {
-      renderGames(e.target.value);
-    });
   </script>
-
 </body>
 </html>
