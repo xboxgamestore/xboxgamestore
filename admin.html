@@ -20,7 +20,7 @@
       opacity: 0.95;
     }
     .container {
-      max-width: 900px;
+      max-width: 1000px;
       margin: auto;
       background: rgba(0,0,0,0.85);
       padding: 2rem;
@@ -68,20 +68,31 @@
     .games-preview {
       margin-top: 2rem;
     }
+    /* --- Cambié el layout a grid --- */
+    #gamesList {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
     .game-card {
       background: #222;
       padding: 1rem;
       border-radius: 12px;
-      margin-bottom: 1rem;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
     }
     .game-card img {
       width: 100%;
       height: 150px;
       object-fit: cover;
       border-radius: 12px;
+      margin-bottom: 0.5rem;
+    }
+    .actions {
+      margin-top: 0.5rem;
     }
     .actions button {
-      margin-right: 10px;
+      margin: 5px;
     }
     footer {
       text-align: center;
