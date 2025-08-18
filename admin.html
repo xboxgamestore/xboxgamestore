@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xbox Game Store - Administrador</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background: #111;
+      color: white;
+      background-image: url('imagenes/logo.jpeg');
+      background-size: 400px;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+      opacity: 0.95;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: rgba(0,0,0,0.85);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .header img {
+      width: 90px;
+      margin-bottom: 1rem;
+    }
+    .header h1 {
+      font-family: 'Orbitron', sans-serif;
+      color: #32CD32;
+      margin: 0;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border-radius: 8px;
+      border: none;
+    }
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #32CD32;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .btn:hover { background: #228B22; }
+    .games-preview {
+      margin-top: 2rem;
+    }
+    .game-card {
+      background: #222;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+    .game-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    .actions button {
+      margin-right: 10px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .social-icons a {
+      margin: 0 10px;
+      color: #32CD32;
+      font-size: 1.5rem;
+      text-decoration: none;
+    }
+  </style>
+  <script src="https://kit.fontawesome.com/4e5a32e8e0.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="imagenes/logo.jpeg" alt="Logo Xbox Game Store">
+      <h1>Administrador</h1>
+      <p>Agrega, edita o elimina juegos</p>
+    </div>
+
+    <div class="form">
+      <div class="form-group">
+        <label for="gameTitle">Título del juego</label>
+        <input type="text" id="gameTitle">
+      </div>
+      <div class="form-group">
+        <label for="gameImage">URL de la imagen</label>
+        <input type="text" id="gameImage">
+      </div>
+      <div class="form-group">
+        <label for="gameDesc">Descripción</label>
+        <textarea id="gameDesc"></textarea>
+      </div>
+      <button class="btn" onclick="addGame()">Agregar juego</button>
+    </div>
+
+    <div class="games-preview">
+      <h2>Juegos agregados</h2>
+      <div id="gamesList"></div>
+    </div>
+
+    <footer>
+      <p>Soporte Técnico: <a href="https://wa.me/573057780012" target="_blank" style="color:#25D366; font-weight:bold;">+57 305 778 0012</a></p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/share/1EfNacHxdH/" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.instagram.com/xbo_xgamestore?igsh=cjlpcmR1NHFydmp2" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@xboxgame.store?_t=ZS-8yzL6eWx2er&_r=1" target="_blank"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let games = JSON.parse(localStorage.getItem('gamestore_games')) || [];
+
+    function renderGames() {
+      const gamesList = document.getElementById('gamesList');
+      gamesList.innerHTML = '';
+
+      games.forEach((game, index) => {
+        const card = document.createElement('div');
+        card.className = 'game-card';
+        card.innerHTML = `
+          <img src="${game.image}" alt="${game.title}">
+          <h3>${game.title}</h3>
+          <p>${game.description}</p>
+          <div class="actions">
+            <button class="btn" onclick="editGame(${index})">Editar</button>
+            <button class="btn" style="background:red;" onclick="deleteGame(${index})">Eliminar</button>
+          </div>
+        `;
+        gamesList.appendChild(card);
+      });
+    }
+
+    function addGame() {
+      const title = document.getElementById('gameTitle').value;
+      const image = document.getElementById('gameImage').value;
+      const desc = document.getElementById('gameDesc').value;
+
+      if (!title || !image || !desc) {
+        alert("Completa todos los campos");
+        return;
+      }
+
+      games.push({ title, image, description: desc });
+      localStorage.setItem('gamestore_games', JSON.stringify(games));
+      renderGames();
+      clearForm();
+    }
+
+    function editGame(index) {
+      const game = games[index];
+      document.getElementById('gameTitle').value = game.title;
+      document.getElementById('gameImage').value = game.image;
+      document.getElementById('gameDesc').value = game.description;
+      deleteGame(index);
+    }
+
+    function deleteGame(index) {
+      games.splice(index, 1);
+      localStorage.setItem('gamestore_games', JSON.stringify(games));
+      renderGames();
+    }
+
+    function clearForm() {
+      document.getElementById('gameTitle').value = '';
+      document.getElementById('gameImage').value = '';
+      document.getElementById('gameDesc').value = '';
+    }
+
+    renderGames();
+  </script>
+</body>
+</html>
